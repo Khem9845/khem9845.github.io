@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --bg:        #0D1117;
       --surface:   #161B22;
@@ -17,293 +17,91 @@
       --text:      #E6EDF3;
       --muted:     #8B949E;
       --tag-bg:    #1C2128;
+      --green:     #3FB950;
     }
-
     html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1rem 2.5rem;
-      background: rgba(13,17,23,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-    }
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; background: rgba(13,17,23,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent); letter-spacing: 0.05em; }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.875rem; font-weight: 500;
-      transition: color 0.2s;
-    }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 7rem 2rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 40%, rgba(63,184,175,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(123,97,255,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 7rem 2rem 4rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 40%, rgba(63,184,175,0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 60%, rgba(123,97,255,0.07) 0%, transparent 70%); pointer-events: none; }
     .hero-inner { max-width: 780px; width: 100%; }
-
-    .hero-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-    .hero-label::before {
-      content: '';
-      display: inline-block; width: 28px; height: 1px;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-    }
+    .hero-label { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .hero-label::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
     h1 .name { color: var(--text); }
-    h1 .role {
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      line-height: 1.75;
-    }
-
+    h1 .role { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.75; }
     .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      font-weight: 500; font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer; border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #0D1117;
-    }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--accent); color: #0D1117; }
     .btn-primary:hover { background: #4ecdc4; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-sm { padding: 0.45rem 1rem; font-size: 0.8rem; }
 
-    /* ── SECTION SHARED ── */
+    /* SECTIONS */
     section { padding: 5rem 2rem; }
     .section-inner { max-width: 900px; margin: 0 auto; }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-    h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-    }
-    .section-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.01em; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
 
-    /* ── ABOUT ── */
+    /* ABOUT */
     #about { background: var(--surface); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      margin-top: 2.5rem;
-    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
     .about-text { color: var(--muted); line-height: 1.8; }
     .about-text p + p { margin-top: 1rem; }
     .skills-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .skill-item {
-      display: flex; align-items: center; gap: 1rem;
-    }
-    .skill-name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--text);
-      width: 130px; flex-shrink: 0;
-    }
-    .skill-bar {
-      flex: 1; height: 4px;
-      background: var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .skill-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius: 2px;
-      animation: fillBar 1.2s ease forwards;
-      transform-origin: left;
-    }
+    .skill-item { display: flex; align-items: center; gap: 1rem; }
+    .skill-name { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text); width: 130px; flex-shrink: 0; }
+    .skill-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; animation: fillBar 1.2s ease forwards; transform-origin: left; }
     @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-    /* ── PROJECTS ── */
+    /* PROJECTS */
     #projects { background: var(--bg); }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      transition: border-color 0.2s, transform 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: flex; flex-direction: column;
-    }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
     .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .card-icon {
-      font-size: 1.5rem; margin-bottom: 1rem;
-    }
-    .card-category {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    .card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-    .card p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-    }
-    .card-tags {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-top: 1.25rem;
-    }
-    .tag {
-      background: var(--tag-bg);
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
+    .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .card-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+    .tag { background: var(--tag-bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid var(--border); }
 
-    /* ── ENHANCEMENTS ── */
+    /* ENHANCEMENTS */
     #enhancements { background: var(--surface); }
-    .enhancements-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1px; }
-    .enhancement-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1rem;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 1.25rem;
-      align-items: start;
-      transition: border-color 0.2s;
-    }
+    .enhancements-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .enhancement-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
     .enhancement-item:hover { border-color: var(--accent2); }
-    .enhancement-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--border);
-      line-height: 1;
-      min-width: 2.5rem;
-      padding-top: 2px;
-    }
+    .enhancement-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--border); line-height: 1; min-width: 2.5rem; padding-top: 2px; }
     .enhancement-num.active { color: var(--accent); }
-    .enhancement-category {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent2);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-    .enhancement-item h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem; font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-    .enhancement-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .enhancement-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .enhancement-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .enhancement-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .enhancement-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
+    .status-badge { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; }
+    .badge-complete { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+    .badge-pending { background: rgba(123,97,255,0.12); color: var(--accent2); border: 1px solid rgba(123,97,255,0.3); }
 
-    /* ── CONTACT ── */
+    /* CONTACT */
     #contact { background: var(--bg); text-align: center; }
     #contact .section-inner { max-width: 600px; }
     #contact h2 { margin-bottom: 0.75rem; }
     #contact p { color: var(--muted); margin-bottom: 2rem; }
     .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; }
 
     @media (max-width: 640px) {
       nav { padding: 1rem 1.25rem; }
@@ -354,38 +152,16 @@
       <h2>About Me</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>
-            I am a Computer Science student at SNHU with a focus on full stack web development and software security. Over the past two years, I have built hands-on experience across the full development lifecycle — from architecting REST APIs and NoSQL databases to deploying Angular SPAs and securing applications with JWT and TLS.
-          </p>
-          <p>
-            My capstone project enhances the Travlr Getaways MEAN stack application across three dimensions: software engineering, algorithms and data structures, and database design — demonstrating production-ready development practices.
-          </p>
+          <p>I am a Computer Science student at SNHU with a focus on full stack web development and software security. Over the past two years, I have built hands-on experience across the full development lifecycle — from architecting REST APIs and NoSQL databases to deploying Angular SPAs and securing applications with JWT and TLS.</p>
+          <p>My capstone project enhances the Travlr Getaways MEAN stack application across three dimensions: software engineering, algorithms and data structures, and database design — demonstrating production-ready development practices.</p>
         </div>
         <div class="skills-list">
-          <div class="skill-item">
-            <span class="skill-name">Node / Express</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
-          </div>
-          <div class="skill-item">
-            <span class="skill-name">Angular 18</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
-          </div>
-          <div class="skill-item">
-            <span class="skill-name">MongoDB</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
-          </div>
-          <div class="skill-item">
-            <span class="skill-name">REST APIs</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
-          </div>
-          <div class="skill-item">
-            <span class="skill-name">JWT / Security</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
-          </div>
-          <div class="skill-item">
-            <span class="skill-name">Java / Spring</span>
-            <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
-          </div>
+          <div class="skill-item"><span class="skill-name">Node / Express</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Angular 18</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">MongoDB</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">REST APIs</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">JWT / Security</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+          <div class="skill-item"><span class="skill-name">Java / Spring</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
         </div>
       </div>
     </div>
@@ -399,46 +175,33 @@
       <p class="section-label">Coursework</p>
       <h2>Featured Projects</h2>
       <div class="projects-grid">
-
-        <a class="card" href="https://github.com/Khem9845/CS-465-Full-Stack-Development" target="_blank">
+        <a class="card" href="https://github.com/Khem9845/CS-465_Fullstack" target="_blank">
           <div class="card-icon">🌐</div>
           <p class="card-category">CS 465 · Full Stack</p>
           <h3>Travlr Getaways</h3>
           <p>A travel booking platform built with the MEAN stack, featuring a Handlebars public site, Angular 18 admin SPA, RESTful API, and JWT authentication.</p>
           <div class="card-tags">
-            <span class="tag">MongoDB</span>
-            <span class="tag">Express</span>
-            <span class="tag">Angular</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">JWT</span>
+            <span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">JWT</span>
           </div>
         </a>
-
-        <a class="card" href="https://github.com/Khem9845/CS-305-Software-Security" target="_blank">
+        <a class="card" href="https://github.com/Khem9845" target="_blank">
           <div class="card-icon">🔐</div>
           <p class="card-category">CS 305 · Security</p>
           <h3>Artemis Financial Security Report</h3>
           <p>Vulnerability assessment and secure coding practices for a Spring Boot REST application, including SSL/TLS configuration, OWASP dependency scanning, and SHA-256 checksums.</p>
           <div class="card-tags">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">OWASP</span>
-            <span class="tag">TLS/HTTPS</span>
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">OWASP</span><span class="tag">TLS/HTTPS</span>
           </div>
         </a>
-
         <a class="card" href="https://github.com/Khem9845" target="_blank">
           <div class="card-icon">📱</div>
           <p class="card-category">CS 360 · Mobile</p>
           <h3>Mobile Architecture Project</h3>
           <p>Android mobile application built with modern architecture patterns, demonstrating mobile UI design, local data persistence, and event-driven programming.</p>
           <div class="card-tags">
-            <span class="tag">Android</span>
-            <span class="tag">Java</span>
-            <span class="tag">SQLite</span>
+            <span class="tag">Android</span><span class="tag">Java</span><span class="tag">SQLite</span>
           </div>
         </a>
-
       </div>
     </div>
   </section>
@@ -455,30 +218,45 @@
       </p>
       <div class="enhancements-list">
 
+        <!-- Enhancement 1 -->
         <div class="enhancement-item">
           <div class="enhancement-num active">01</div>
           <div>
             <p class="enhancement-category">Software Engineering & Design</p>
             <h3>Role-Based Access Control (RBAC)</h3>
-            <p>Refactoring the Express.js backend for improved modularity and adding a multi-role system (admin, editor, viewer) with JWT-based authorization middleware and Angular route guards — eliminating privilege escalation vulnerabilities.</p>
+            <p>Added a multi-role system (admin, editor, viewer) with Express checkRole middleware, JWT role payloads, and Angular route guards — eliminating privilege escalation vulnerabilities and correcting an authentication middleware race condition in the original codebase.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-complete">✓ Submitted</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone2-rbac" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
           </div>
         </div>
 
+        <!-- Enhancement 2 -->
         <div class="enhancement-item">
           <div class="enhancement-num active">02</div>
           <div>
             <p class="enhancement-category">Algorithms & Data Structures</p>
             <h3>Indexed Query Optimization & Pagination</h3>
-            <p>Replacing O(n) in-memory JavaScript filtering with MongoDB compound indexes and server-side cursor pagination, reducing query complexity to O(log n) and enabling the application to scale to large trip datasets.</p>
+            <p>Replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. Corrected sort order to match index field order, replaced regex with exact match for index utilization, capped page size at 50, and updated Angular TripDataService and TripListingComponent to handle the paginated response structure.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-complete">✓ Passed</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone3-v2" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
           </div>
         </div>
 
+        <!-- Enhancement 3 -->
         <div class="enhancement-item">
           <div class="enhancement-num active">03</div>
           <div>
             <p class="enhancement-category">Databases</p>
             <h3>Aggregation Pipelines & Schema Validation</h3>
-            <p>Introducing strict Mongoose schema validation with pre-save hooks, MongoDB aggregation pipelines for booking analytics (top destinations, monthly revenue), and an Angular reporting dashboard connected to a protected /api/reports endpoint.</p>
+            <p>Strengthened the Mongoose Trip schema with custom validation, minlength constraints, and a pre-save hook enforcing end > start date. Built three MongoDB aggregation pipelines for top resorts, trips by month, and price statistics, exposed through a protected /api/reports/summary endpoint requiring admin role.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-pending">⏳ Awaiting Feedback</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone4-databases" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
           </div>
         </div>
 
