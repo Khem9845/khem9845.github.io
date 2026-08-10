@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,17 +47,16 @@
 
     /* SELF ASSESSMENT */
     #self-assessment { background: var(--bg); }
-    .sa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-top: 2rem; }
-    .sa-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
-    .sa-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
-    .sa-card p + p { margin-top: 0.5rem; }
-    .sa-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-    .sa-section h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+    .sa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem; margin-top: 2rem; }
+    .sa-intro { font-size: 0.95rem; color: var(--muted); line-height: 1.85; margin-bottom: 0; }
+    .sa-section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .sa-section h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--accent); margin-bottom: 0.85rem; }
+    .sa-section p { font-size: 0.92rem; color: var(--muted); line-height: 1.85; }
 
     /* ABOUT */
     #about { background: var(--surface); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
-    .about-text { color: var(--muted); line-height: 1.8; }
+    .about-text { color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
     .about-text p + p { margin-top: 1rem; }
     .skills-list { display: flex; flex-direction: column; gap: 0.75rem; }
     .skill-item { display: flex; align-items: center; gap: 1rem; }
@@ -74,22 +72,10 @@
     .review-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
     .review-card p { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.65; }
 
-    /* PROJECTS */
-    #projects { background: var(--surface); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-    .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
-    .card-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
-    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; flex: 1; }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
-    .tag { background: var(--tag-bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid var(--border); }
-
     /* ENHANCEMENTS */
-    #enhancements { background: var(--bg); }
+    #enhancements { background: var(--surface); }
     .enhancements-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    .enhancement-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
+    .enhancement-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
     .enhancement-item:hover { border-color: var(--accent2); }
     .enhancement-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; min-width: 2.5rem; padding-top: 2px; }
     .enhancement-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
@@ -98,6 +84,18 @@
     .enhancement-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
     .status-badge { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; }
     .badge-complete { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+    .card-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+    .tag { background: var(--tag-bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid var(--border); }
 
     /* CONTACT */
     #contact { background: var(--surface); text-align: center; }
@@ -121,7 +119,7 @@
   <nav>
     <span class="nav-logo">khem9845.github.io</span>
     <ul class="nav-links">
-      <li><a href="#self-assessment">About Me</a></li>
+      <li><a href="#self-assessment">Self-Assessment</a></li>
       <li><a href="#codereview">Code Review</a></li>
       <li><a href="#enhancements">CS 499</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -155,37 +153,39 @@
       <p class="section-label">Introduction</p>
       <h2>Professional Self-Assessment</h2>
       <div class="sa-card">
-        <p>My name is Khem Raj Khatiwada, and I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University with a specialization in full stack web development. The artifact at the center of my ePortfolio is the Travlr Getaways full stack web application, originally built during CS 465 using the MEAN stack — MongoDB, Express.js, Angular 18, and Node.js — and substantially enhanced across three categories in this capstone: software engineering and design, algorithms and data structures, and databases. Taken together, these enhancements demonstrate that I can design and build secure, efficient, and maintainable web applications that meet professional standards.</p>
+
+        <p class="sa-intro">My name is Khem Raj Khatiwada, and I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University, with a specialization in full-stack web development. This self-assessment reflects on my growth across the Computer Science program, describes the specific technical accomplishments I have produced in CS 499, and explains how my work addresses the four program learning outcomes. The artifact at the center of my ePortfolio is the Travlr Getaways full-stack web application, originally built during CS 465 using the MEAN stack — MongoDB, Express.js, Angular 18, and Node.js — and substantially enhanced across three categories in this capstone course: software engineering and design, algorithms and data structures, and databases. Taken together, these enhancements demonstrate that I can design and build secure, efficient, and maintainable web applications that meet professional standards.</p>
 
         <div class="sa-section">
-          <h4>Collaborating in a Team Environment</h4>
-          <p>Throughout the program, I developed collaborative skills through Agile ceremonies in CS 250, peer code review in CS 320, and iterative instructor dialogue across six modules of CS 499. When my Milestone Three submission did not meet expectations, I analyzed the feedback, implemented four targeted corrections, and resubmitted with clear documentation of every change — demonstrating the ability to collaborate productively even when receiving critical feedback.</p>
+          <h3>Collaborating in a Team Environment</h3>
+          <p>Throughout the Computer Science program, I developed collaborative skills through a variety of structured team and peer-engagement activities. In CS 250 (Software Development Lifecycle), I practiced Agile ceremonies, including sprint planning, daily standups, and retrospectives, and learned to clearly communicate progress and blockers to teammates with different roles and backgrounds. In CS 320 (Software Testing, Automation, and Quality Assurance), peer review of test cases and code quality reports taught me how to give and receive constructive feedback without personal friction — a skill that has direct parallels in the professional code review process. In CS 499, the iterative dialogue with my instructor across six modules of milestone submissions, feedback, and revisions modeled the kind of ongoing collaborative communication that characterizes professional software teams. When my Milestone Three submission was graded as not meeting expectations, I analyzed the specific feedback, implemented four targeted corrections, documented what had changed and why in a revised narrative, and resubmitted with a clear explanation — demonstrating the ability to collaborate productively even when receiving critical feedback. The code review video I produced in Milestone One was also an exercise in professional communication directed at a diverse audience: I narrated technical findings clearly enough for both technical reviewers and non-specialist observers to follow the analysis and understand the planned improvements.</p>
         </div>
 
         <div class="sa-section">
-          <h4>Communicating With Stakeholders</h4>
-          <p>In CS 305, I produced a formal vulnerability assessment report for Artemis Financial adapting technical findings for a business audience. In CS 499, I produced a code review video, three milestone narratives, and this self-assessment — each requiring a different register and level of technical detail. The revised Milestone Three narrative corrected an incorrect O(log n) claim for regex-based queries with a precise explanation of B-tree index behavior, demonstrating intellectual honesty in technical communication.</p>
+          <h3>Communicating With Stakeholders</h3>
+          <p>Designing, developing, and delivering professional-quality communications has been a consistent theme across the program. In CS 305 (Software Security), I produced a formal vulnerability assessment report for a simulated client, Artemis Financial, adapting technical findings about dependency vulnerabilities, SSL configuration, and SHA-256 checksum verification into language appropriate for a business audience. In CS 465 (Full Stack Development I), I produced API documentation and design diagrams explaining the MEAN stack architecture to a mixed audience of developers and course reviewers. In CS 499, I produced a code review video, three milestone narratives, multiple journal entries, and this self-assessment, each requiring a different register and level of technical detail. The Milestone Three narrative had to explain MongoDB index internals — B-tree structure, field-order constraints, regex scan behavior — precisely enough for a technical reviewer to verify the correctness of my claims, while remaining readable to someone without deep database expertise. The revised Milestone Three narrative was also an exercise in intellectual honesty: I had made an incorrect claim about O(log n) performance for regex-based queries, and the revised narrative corrected that claim with a precise explanation of why unanchored regular expressions cause collection scans regardless of index presence. Communicating technical corrections clearly and without defensiveness is a professional skill that this program has helped me develop.</p>
         </div>
 
         <div class="sa-section">
-          <h4>Applying Algorithmic Principles and Data Structures</h4>
-          <p>The Milestone Three enhancement replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. The compound index on resort and start date fields allows MongoDB to satisfy both filter and sort in a single B-tree traversal. The revision corrected the sort field order to match the index exactly, replaced regex with exact string matching for index utilization, and updated the Angular frontend to consume the paginated response — demonstrating the ability to analyze complexity trade-offs and implement data structure solutions end-to-end.</p>
+          <h3>Applying Algorithmic Principles and Data Structures</h3>
+          <p>The algorithms and data structures category of my ePortfolio directly demonstrates this outcome through the Milestone Three enhancement. The original Travlr Getaways application retrieved all trip documents from MongoDB on every request using Trip.find({}) with no filter arguments, performing an O(n) full collection scan and then filtering results client-side in JavaScript — an approach that would become increasingly slow as the trip collection grew and that transferred unnecessary data over the network on every request. My enhancement introduced three MongoDB indexes: a compound index on resort and start date fields, a single-field index on name, and a single-field index on perPerson. The compound index on resort and start is the most significant: it allows MongoDB to satisfy both the filter and the sort for the most common query pattern — finding trips at a specific resort in chronological order — in a single B-tree traversal rather than a full scan followed by an in-memory sort. The design required careful attention to field order: a compound index on { resort: 1, start: 1 } only benefits queries that sort in that exact order, and my initial submission had the sort reversed, which prevented the index from being used for sorting. The revision also replaced unanchored case-insensitive regular expressions with exact string matching, because regex patterns cannot be evaluated using B-tree index entries and force a collection scan regardless of index presence. Server-side pagination was added to cap response sizes at 50 documents per request, and the Angular frontend was updated to consume the new paginated response structure. This full-stack change demonstrates the ability to analyze algorithmic complexity, select appropriate data structures, implement them correctly, and evaluate the trade-offs involved — in this case, the trade-off between search flexibility (regex) and index utilization (exact match).</p>
         </div>
 
         <div class="sa-section">
-          <h4>Using Well-Founded Techniques in Software Engineering and Databases</h4>
-          <p>Milestone Two implemented RBAC across the full stack: a role field in the Mongoose User schema, JWT role payloads, Express checkRole middleware with HTTP 401/403 responses, and Angular route guards reading role from route data. A race condition in the original JWT middleware — next() called before asynchronous verification completed — was identified and corrected. Milestone Four added Mongoose schema validation with custom error messages and a pre-save hook, plus three MongoDB aggregation pipelines (top resorts, trips by month, price statistics) exposed through a protected admin-only endpoint.</p>
+          <h3>Using Well-Founded Techniques in Software Engineering and Databases</h3>
+          <p>The software engineering and databases enhancements together demonstrate this outcome most directly. For Milestone Two, I implemented role-based access control across the full MEAN stack application. The enhancement added a role field to the Mongoose User schema with enumerated values (admin, editor, viewer) and a default of viewer, updated the JWT generation method to embed the user's role in the token payload, and created an Express checkRole middleware that implements a role hierarchy — admins can perform all operations, editors can create and update trips, viewers have read-only access. The middleware returns HTTP 401 for missing tokens and HTTP 403 for insufficient role, which are the correct and industry-standard status codes for these conditions. On the Angular frontend, the AuthenticationService was extended with getUserRole() and hasRole() methods that decode the JWT payload, and the AuthGuard was updated to read role requirements from Angular route data and redirect unauthorized users. I also identified and corrected a race condition in the original JWT authentication middleware: the code called next() synchronously after initiating jwt.verify(), which is asynchronous, allowing requests to proceed to route handlers before token verification completed. For Milestone Four, I strengthened the Mongoose Trip schema with custom validation error messages, a minlength constraint on the name field, trim on the code field, and a pre-save hook enforcing that end dates are after start dates. I then built three MongoDB aggregation pipelines — top resorts by trip count and average price, trips grouped by month, and price statistics across the collection — all running concurrently with Promise.all() for efficiency, exposed through a protected /api/reports/summary endpoint restricted to admin-role users. These enhancements collectively demonstrate proficiency in security architecture, API design, schema engineering, and database analytics — the core technical disciplines of full-stack web development.</p>
         </div>
 
         <div class="sa-section">
-          <h4>Developing a Security Mindset</h4>
-          <p>Security has been the thread running through my entire program. The most significant finding in the CS 499 code review was the absence of role differentiation — any authenticated user held full admin privileges. The RBAC implementation applies defense in depth: Express middleware is the authoritative enforcement point, Angular guards provide the UX layer. I was deliberate about not relying on client-side guards alone, since API endpoints can be called directly with a valid token. Schema validation in Milestone Four adds a final layer, preventing malformed data from entering the database even if the application layer fails.</p>
+          <h3>Developing a Security Mindset</h3>
+          <p>Security has been a thread running through my entire Computer Science program and is the area in which I believe I have grown the most as a developer. CS 305 (Software Security) introduced me to formal vulnerability assessment, dependency scanning with OWASP, and the principle that security must be designed in from the start rather than added as an afterthought. CS 499 gave me the opportunity to apply that principle in practice by identifying and mitigating real security flaws in an application I had previously built. The most significant security finding in the Travlr Getaways code review was the absence of role differentiation: any authenticated user could create, update, or delete any trip, which means a viewer-level account or a compromised credential could cause irreversible data loss. The RBAC implementation in Milestone Two addresses this through defense in depth: the Express checkRole middleware enforces role requirements on the server — the authoritative enforcement point — while the Angular route guards provide a user experience layer that prevents unauthorized navigation. I was deliberate about not relying solely on client-side guards, because Angular route guards can be bypassed by making direct API calls with a valid token, and the backend must be the final gatekeeper regardless of what the frontend does. The schema validation in Milestone Four adds another security layer: enforcing required fields, minlength constraints, and business rule validation at the schema level prevents malformed or malicious data from entering the database even if the application layer fails to catch it. The authentication middleware race condition I identified and corrected is perhaps the most technically subtle security contribution of the capstone: it was a latent vulnerability that would not appear in normal testing but could be exploited under specific timing conditions.</p>
         </div>
 
         <div class="sa-section">
-          <h4>Summary</h4>
-          <p>The three enhancements tell a coherent story: a developer who thinks about security at every layer, designs data access with algorithmic efficiency in mind, and enforces data integrity at the database layer. The Travlr Getaways application in this ePortfolio is significantly more secure, scalable, and maintainable than the CS 465 original — and the process of revision, including incorporating instructor feedback, has been one of the most valuable learning experiences of my academic career.</p>
+          <h3>Summary</h3>
+          <p>The three enhancements in my ePortfolio, viewed together, tell a coherent story about the kind of developer I have become: one who thinks about security at every layer of the stack, who designs data access patterns with algorithmic efficiency in mind, and who enforces data integrity at the database layer rather than relying on any single component to be the sole gatekeeper. The Travlr Getaways application that I submitted in CS 465 was functional but had meaningful gaps in authorization, query performance, and data validation. The version hosted in this ePortfolio is significantly more secure, more scalable, and more maintainable — and the process of getting from one to the other, including the revisions required by instructor feedback, has been one of the most valuable learning experiences of my academic career. I graduate from the Computer Science program prepared to contribute to professional software development teams as a full-stack web developer with a security-first mindset, a working knowledge of production database design, and the professional habits of iterative improvement, clear technical communication, and honest self-evaluation that this capstone course has helped me develop.</p>
         </div>
+
       </div>
     </div>
   </section>
@@ -221,11 +221,11 @@
         <div class="enhancement-item">
           <div class="enhancement-num">01</div>
           <div>
-            <p class="enhancement-category">Software Engineering & Design</p>
+            <p class="enhancement-category">Software Engineering &amp; Design</p>
             <h3>Role-Based Access Control (RBAC)</h3>
             <p>Added a multi-role system (admin, editor, viewer) with Express checkRole middleware, JWT role payloads, and Angular route guards — eliminating privilege escalation vulnerabilities and correcting an authentication middleware race condition in the original codebase.</p>
             <div class="enhancement-links">
-              <span class="status-badge badge-complete">✓ Complete</span>
+              <span class="status-badge badge-complete">&#10003; Complete</span>
               <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone2-rbac" target="_blank" class="btn btn-outline btn-sm">View Code</a>
             </div>
           </div>
@@ -234,11 +234,11 @@
         <div class="enhancement-item">
           <div class="enhancement-num">02</div>
           <div>
-            <p class="enhancement-category">Algorithms & Data Structures</p>
-            <h3>Indexed Query Optimization & Pagination</h3>
+            <p class="enhancement-category">Algorithms &amp; Data Structures</p>
+            <h3>Indexed Query Optimization &amp; Pagination</h3>
             <p>Replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. Corrected sort order to match index field order, replaced regex with exact string matching for index utilization, capped page size at 50, and updated Angular TripDataService and TripListingComponent to handle the paginated response structure.</p>
             <div class="enhancement-links">
-              <span class="status-badge badge-complete">✓ Complete</span>
+              <span class="status-badge badge-complete">&#10003; Complete</span>
               <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone3-v2" target="_blank" class="btn btn-outline btn-sm">View Code</a>
             </div>
           </div>
@@ -248,10 +248,10 @@
           <div class="enhancement-num">03</div>
           <div>
             <p class="enhancement-category">Databases</p>
-            <h3>Aggregation Pipelines & Schema Validation</h3>
+            <h3>Aggregation Pipelines &amp; Schema Validation</h3>
             <p>Strengthened the Mongoose Trip schema with custom validation error messages, minlength constraints, and a pre-save hook enforcing end &gt; start date. Built three MongoDB aggregation pipelines for top resorts, trips by month, and price statistics — exposed through a protected /api/reports/summary endpoint requiring admin role.</p>
             <div class="enhancement-links">
-              <span class="status-badge badge-complete">✓ Complete</span>
+              <span class="status-badge badge-complete">&#10003; Complete</span>
               <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone4-databases" target="_blank" class="btn btn-outline btn-sm">View Code</a>
             </div>
           </div>
@@ -316,7 +316,7 @@
   </section>
 
   <footer>
-    <p>© 2026 Khem Raj Khatiwada · SNHU Computer Science · CS 499 Capstone</p>
+    <p>&#169; 2026 Khem Raj Khatiwada &middot; SNHU Computer Science &middot; CS 499 Capstone</p>
   </footer>
 
 </body>
