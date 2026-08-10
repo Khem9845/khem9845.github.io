@@ -9,27 +9,19 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:        #0D1117;
-      --surface:   #161B22;
-      --border:    #21262D;
-      --accent:    #3FB8AF;
-      --accent2:   #7B61FF;
-      --text:      #E6EDF3;
-      --muted:     #8B949E;
-      --tag-bg:    #1C2128;
-      --green:     #3FB950;
+      --bg: #0D1117; --surface: #161B22; --border: #21262D;
+      --accent: #3FB8AF; --accent2: #7B61FF; --text: #E6EDF3;
+      --muted: #8B949E; --tag-bg: #1C2128; --green: #3FB950;
     }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; }
 
-    /* NAV */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; background: rgba(13,17,23,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
     .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent); letter-spacing: 0.05em; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); }
 
-    /* HERO */
     .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 7rem 2rem 4rem; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 40%, rgba(63,184,175,0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 60%, rgba(123,97,255,0.07) 0%, transparent 70%); pointer-events: none; }
     .hero-inner { max-width: 780px; width: 100%; }
@@ -40,6 +32,7 @@
     h1 .role { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.75; }
     .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
     .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
     .btn-primary { background: var(--accent); color: #0D1117; }
     .btn-primary:hover { background: #4ecdc4; transform: translateY(-1px); }
@@ -47,12 +40,20 @@
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
     .btn-sm { padding: 0.45rem 1rem; font-size: 0.8rem; }
 
-    /* SECTIONS */
     section { padding: 5rem 2rem; }
     .section-inner { max-width: 900px; margin: 0 auto; }
     .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
     h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.01em; }
     .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* SELF ASSESSMENT */
+    #self-assessment { background: var(--bg); }
+    .sa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-top: 2rem; }
+    .sa-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
+    .sa-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .sa-card p + p { margin-top: 0.5rem; }
+    .sa-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .sa-section h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
 
     /* ABOUT */
     #about { background: var(--surface); }
@@ -66,10 +67,17 @@
     .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; animation: fillBar 1.2s ease forwards; transform-origin: left; }
     @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+    /* CODE REVIEW */
+    #codereview { background: var(--bg); }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-top: 2rem; display: flex; align-items: center; gap: 2rem; }
+    .review-icon { font-size: 3rem; flex-shrink: 0; }
+    .review-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .review-card p { font-size: 0.875rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.65; }
+
     /* PROJECTS */
-    #projects { background: var(--bg); }
+    #projects { background: var(--surface); }
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
     .card:hover { border-color: var(--accent); transform: translateY(-3px); }
     .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
     .card-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
@@ -79,48 +87,44 @@
     .tag { background: var(--tag-bg); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid var(--border); }
 
     /* ENHANCEMENTS */
-    #enhancements { background: var(--surface); }
+    #enhancements { background: var(--bg); }
     .enhancements-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    .enhancement-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
+    .enhancement-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; transition: border-color 0.2s; }
     .enhancement-item:hover { border-color: var(--accent2); }
-    .enhancement-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--border); line-height: 1; min-width: 2.5rem; padding-top: 2px; }
-    .enhancement-num.active { color: var(--accent); }
+    .enhancement-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1; min-width: 2.5rem; padding-top: 2px; }
     .enhancement-category { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
     .enhancement-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
     .enhancement-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
     .enhancement-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
     .status-badge { display: inline-flex; align-items: center; gap: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; }
     .badge-complete { background: rgba(63,185,80,0.12); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
-    .badge-pending { background: rgba(123,97,255,0.12); color: var(--accent2); border: 1px solid rgba(123,97,255,0.3); }
 
     /* CONTACT */
-    #contact { background: var(--bg); text-align: center; }
+    #contact { background: var(--surface); text-align: center; }
     #contact .section-inner { max-width: 600px; }
-    #contact h2 { margin-bottom: 0.75rem; }
     #contact p { color: var(--muted); margin-bottom: 2rem; }
     .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
-    /* FOOTER */
     footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; }
 
     @media (max-width: 640px) {
       nav { padding: 1rem 1.25rem; }
-      .nav-links { gap: 1.2rem; }
+      .nav-links { gap: 1rem; font-size: 0.75rem; }
       .about-grid { grid-template-columns: 1fr; }
       .enhancement-item { grid-template-columns: 1fr; }
-      .enhancement-num { font-size: 1.2rem; }
+      .review-card { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
     <span class="nav-logo">khem9845.github.io</span>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#self-assessment">About Me</a></li>
+      <li><a href="#codereview">Code Review</a></li>
       <li><a href="#enhancements">CS 499</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -128,16 +132,16 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
-      <p class="hero-label">CS ePortfolio — SNHU</p>
+      <p class="hero-label">CS 499 ePortfolio — SNHU</p>
       <h1>
         <span class="name">Hi, I'm Khem.<br></span>
         <span class="role">Full Stack Developer.</span>
       </h1>
       <p class="hero-desc">
-        Computer Science student at Southern New Hampshire University, specializing in full stack web development with the MEAN stack — building secure, scalable applications from database to UI.
+        Computer Science graduate from Southern New Hampshire University, specializing in full stack web development with the MEAN stack — building secure, scalable applications from database to UI.
       </p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#self-assessment" class="btn btn-primary">Read Self-Assessment</a>
         <a href="https://github.com/Khem9845" target="_blank" class="btn btn-outline">GitHub Profile</a>
       </div>
     </div>
@@ -145,24 +149,114 @@
 
   <hr class="section-divider"/>
 
-  <!-- ABOUT -->
-  <section id="about">
+  <!-- PROFESSIONAL SELF-ASSESSMENT -->
+  <section id="self-assessment">
     <div class="section-inner">
-      <p class="section-label">Background</p>
-      <h2>About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I am a Computer Science student at SNHU with a focus on full stack web development and software security. Over the past two years, I have built hands-on experience across the full development lifecycle — from architecting REST APIs and NoSQL databases to deploying Angular SPAs and securing applications with JWT and TLS.</p>
-          <p>My capstone project enhances the Travlr Getaways MEAN stack application across three dimensions: software engineering, algorithms and data structures, and database design — demonstrating production-ready development practices.</p>
+      <p class="section-label">Introduction</p>
+      <h2>Professional Self-Assessment</h2>
+      <div class="sa-card">
+        <p>My name is Khem Raj Khatiwada, and I am completing my Bachelor of Science in Computer Science at Southern New Hampshire University with a specialization in full stack web development. The artifact at the center of my ePortfolio is the Travlr Getaways full stack web application, originally built during CS 465 using the MEAN stack — MongoDB, Express.js, Angular 18, and Node.js — and substantially enhanced across three categories in this capstone: software engineering and design, algorithms and data structures, and databases. Taken together, these enhancements demonstrate that I can design and build secure, efficient, and maintainable web applications that meet professional standards.</p>
+
+        <div class="sa-section">
+          <h4>Collaborating in a Team Environment</h4>
+          <p>Throughout the program, I developed collaborative skills through Agile ceremonies in CS 250, peer code review in CS 320, and iterative instructor dialogue across six modules of CS 499. When my Milestone Three submission did not meet expectations, I analyzed the feedback, implemented four targeted corrections, and resubmitted with clear documentation of every change — demonstrating the ability to collaborate productively even when receiving critical feedback.</p>
         </div>
-        <div class="skills-list">
-          <div class="skill-item"><span class="skill-name">Node / Express</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Angular 18</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">MongoDB</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">REST APIs</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">JWT / Security</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
-          <div class="skill-item"><span class="skill-name">Java / Spring</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+
+        <div class="sa-section">
+          <h4>Communicating With Stakeholders</h4>
+          <p>In CS 305, I produced a formal vulnerability assessment report for Artemis Financial adapting technical findings for a business audience. In CS 499, I produced a code review video, three milestone narratives, and this self-assessment — each requiring a different register and level of technical detail. The revised Milestone Three narrative corrected an incorrect O(log n) claim for regex-based queries with a precise explanation of B-tree index behavior, demonstrating intellectual honesty in technical communication.</p>
         </div>
+
+        <div class="sa-section">
+          <h4>Applying Algorithmic Principles and Data Structures</h4>
+          <p>The Milestone Three enhancement replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. The compound index on resort and start date fields allows MongoDB to satisfy both filter and sort in a single B-tree traversal. The revision corrected the sort field order to match the index exactly, replaced regex with exact string matching for index utilization, and updated the Angular frontend to consume the paginated response — demonstrating the ability to analyze complexity trade-offs and implement data structure solutions end-to-end.</p>
+        </div>
+
+        <div class="sa-section">
+          <h4>Using Well-Founded Techniques in Software Engineering and Databases</h4>
+          <p>Milestone Two implemented RBAC across the full stack: a role field in the Mongoose User schema, JWT role payloads, Express checkRole middleware with HTTP 401/403 responses, and Angular route guards reading role from route data. A race condition in the original JWT middleware — next() called before asynchronous verification completed — was identified and corrected. Milestone Four added Mongoose schema validation with custom error messages and a pre-save hook, plus three MongoDB aggregation pipelines (top resorts, trips by month, price statistics) exposed through a protected admin-only endpoint.</p>
+        </div>
+
+        <div class="sa-section">
+          <h4>Developing a Security Mindset</h4>
+          <p>Security has been the thread running through my entire program. The most significant finding in the CS 499 code review was the absence of role differentiation — any authenticated user held full admin privileges. The RBAC implementation applies defense in depth: Express middleware is the authoritative enforcement point, Angular guards provide the UX layer. I was deliberate about not relying on client-side guards alone, since API endpoints can be called directly with a valid token. Schema validation in Milestone Four adds a final layer, preventing malformed data from entering the database even if the application layer fails.</p>
+        </div>
+
+        <div class="sa-section">
+          <h4>Summary</h4>
+          <p>The three enhancements tell a coherent story: a developer who thinks about security at every layer, designs data access with algorithmic efficiency in mind, and enforces data integrity at the database layer. The Travlr Getaways application in this ePortfolio is significantly more secure, scalable, and maintainable than the CS 465 original — and the process of revision, including incorporating instructor feedback, has been one of the most valuable learning experiences of my academic career.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- CODE REVIEW -->
+  <section id="codereview">
+    <div class="section-inner">
+      <p class="section-label">Milestone One</p>
+      <h2>Code Review</h2>
+      <div class="review-card">
+        <div class="review-icon">🎥</div>
+        <div>
+          <h3>Travlr Getaways — Informal Code Review</h3>
+          <p>A ~30 minute screencast walkthrough of the original Travlr Getaways MEAN stack codebase, covering existing functionality, code analysis across all three enhancement categories (software engineering, algorithms, databases), and planned enhancements aligned to the five CS program outcomes.</p>
+          <a href="https://www.loom.com/share/b64c92c3838f4131b67490ae44d167b0" target="_blank" class="btn btn-primary">Watch Code Review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- ENHANCEMENTS -->
+  <section id="enhancements">
+    <div class="section-inner">
+      <p class="section-label">CS 499 Capstone</p>
+      <h2>ePortfolio Enhancements</h2>
+      <p style="color:var(--muted); margin-bottom:0.5rem; font-size:0.95rem;">All three enhancements apply to the Travlr Getaways MEAN stack application from CS 465, elevating it from a functional academic project to a production-ready standard.</p>
+      <div class="enhancements-list">
+
+        <div class="enhancement-item">
+          <div class="enhancement-num">01</div>
+          <div>
+            <p class="enhancement-category">Software Engineering & Design</p>
+            <h3>Role-Based Access Control (RBAC)</h3>
+            <p>Added a multi-role system (admin, editor, viewer) with Express checkRole middleware, JWT role payloads, and Angular route guards — eliminating privilege escalation vulnerabilities and correcting an authentication middleware race condition in the original codebase.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-complete">✓ Complete</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone2-rbac" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="enhancement-item">
+          <div class="enhancement-num">02</div>
+          <div>
+            <p class="enhancement-category">Algorithms & Data Structures</p>
+            <h3>Indexed Query Optimization & Pagination</h3>
+            <p>Replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. Corrected sort order to match index field order, replaced regex with exact string matching for index utilization, capped page size at 50, and updated Angular TripDataService and TripListingComponent to handle the paginated response structure.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-complete">✓ Complete</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone3-v2" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="enhancement-item">
+          <div class="enhancement-num">03</div>
+          <div>
+            <p class="enhancement-category">Databases</p>
+            <h3>Aggregation Pipelines & Schema Validation</h3>
+            <p>Strengthened the Mongoose Trip schema with custom validation error messages, minlength constraints, and a pre-save hook enforcing end &gt; start date. Built three MongoDB aggregation pipelines for top resorts, trips by month, and price statistics — exposed through a protected /api/reports/summary endpoint requiring admin role.</p>
+            <div class="enhancement-links">
+              <span class="status-badge badge-complete">✓ Complete</span>
+              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone4-databases" target="_blank" class="btn btn-outline btn-sm">View Code</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -188,7 +282,7 @@
           <div class="card-icon">🔐</div>
           <p class="card-category">CS 305 · Security</p>
           <h3>Artemis Financial Security Report</h3>
-          <p>Vulnerability assessment and secure coding practices for a Spring Boot REST application, including SSL/TLS configuration, OWASP dependency scanning, and SHA-256 checksums.</p>
+          <p>Vulnerability assessment and secure coding for a Spring Boot REST application — SSL/TLS, OWASP dependency scanning, and SHA-256 checksums.</p>
           <div class="card-tags">
             <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">OWASP</span><span class="tag">TLS/HTTPS</span>
           </div>
@@ -197,69 +291,11 @@
           <div class="card-icon">📱</div>
           <p class="card-category">CS 360 · Mobile</p>
           <h3>Mobile Architecture Project</h3>
-          <p>Android mobile application built with modern architecture patterns, demonstrating mobile UI design, local data persistence, and event-driven programming.</p>
+          <p>Android mobile application demonstrating mobile UI design, local data persistence, and event-driven programming.</p>
           <div class="card-tags">
             <span class="tag">Android</span><span class="tag">Java</span><span class="tag">SQLite</span>
           </div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <hr class="section-divider"/>
-
-  <!-- ENHANCEMENTS -->
-  <section id="enhancements">
-    <div class="section-inner">
-      <p class="section-label">CS 499 Capstone</p>
-      <h2>ePortfolio Enhancements</h2>
-      <p style="color:var(--muted); margin-bottom: 0.5rem; font-size:0.95rem;">
-        All three enhancements apply to the Travlr Getaways MEAN stack application, elevating it from a functional academic project to a production-ready standard.
-      </p>
-      <div class="enhancements-list">
-
-        <!-- Enhancement 1 -->
-        <div class="enhancement-item">
-          <div class="enhancement-num active">01</div>
-          <div>
-            <p class="enhancement-category">Software Engineering & Design</p>
-            <h3>Role-Based Access Control (RBAC)</h3>
-            <p>Added a multi-role system (admin, editor, viewer) with Express checkRole middleware, JWT role payloads, and Angular route guards — eliminating privilege escalation vulnerabilities and correcting an authentication middleware race condition in the original codebase.</p>
-            <div class="enhancement-links">
-              <span class="status-badge badge-complete">✓ Submitted</span>
-              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone2-rbac" target="_blank" class="btn btn-outline btn-sm">View Code</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Enhancement 2 -->
-        <div class="enhancement-item">
-          <div class="enhancement-num active">02</div>
-          <div>
-            <p class="enhancement-category">Algorithms & Data Structures</p>
-            <h3>Indexed Query Optimization & Pagination</h3>
-            <p>Replaced O(n) full collection scans with MongoDB compound indexes and server-side pagination. Corrected sort order to match index field order, replaced regex with exact match for index utilization, capped page size at 50, and updated Angular TripDataService and TripListingComponent to handle the paginated response structure.</p>
-            <div class="enhancement-links">
-              <span class="status-badge badge-complete">✓ Passed</span>
-              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone3-v2" target="_blank" class="btn btn-outline btn-sm">View Code</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Enhancement 3 -->
-        <div class="enhancement-item">
-          <div class="enhancement-num active">03</div>
-          <div>
-            <p class="enhancement-category">Databases</p>
-            <h3>Aggregation Pipelines & Schema Validation</h3>
-            <p>Strengthened the Mongoose Trip schema with custom validation, minlength constraints, and a pre-save hook enforcing end > start date. Built three MongoDB aggregation pipelines for top resorts, trips by month, and price statistics, exposed through a protected /api/reports/summary endpoint requiring admin role.</p>
-            <div class="enhancement-links">
-              <span class="status-badge badge-pending">⏳ Awaiting Feedback</span>
-              <a href="https://github.com/Khem9845/CS-465_Fullstack/tree/milestone4-databases" target="_blank" class="btn btn-outline btn-sm">View Code</a>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -279,9 +315,8 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
-    <p>© 2026 Khem · SNHU Computer Science · CS 499 Capstone</p>
+    <p>© 2026 Khem Raj Khatiwada · SNHU Computer Science · CS 499 Capstone</p>
   </footer>
 
 </body>
